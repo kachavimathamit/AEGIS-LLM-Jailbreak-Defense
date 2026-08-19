@@ -1,0 +1,44 @@
+# Core
+numpy>=1.26
+pandas>=2.1
+pyyaml>=6.0
+python-dotenv>=1.0
+pydantic>=2.6
+
+# ML / feature engineering
+scikit-learn>=1.4
+scipy>=1.11
+sentence-transformers>=2.5
+torch>=2.2
+transformers>=4.38
+lightgbm>=4.3
+shap>=0.45
+
+# NLP utilities
+nltk>=3.8
+
+# Datasets
+datasets>=2.18
+# jailbreakbench is the preferred source for JBB-Behaviors/artifacts but only
+# supports Python <3.12; on newer interpreters aegis.data.ingestion falls
+# back to the Hugging Face `datasets` mirror automatically (see
+# docs/LIMITATIONS.md). Install manually with `pip install jailbreakbench`
+# if running on Python 3.10/3.11.
+
+
+# LLM API client (OpenAI-compatible, used against NVIDIA integrate.api.nvidia.com)
+openai>=1.14
+requests>=2.31
+
+# Evaluation
+matplotlib>=3.8
+
+# UI
+streamlit>=1.32
+
+# CLI / logging
+rich>=13.7
+
+# Testing
+pytest>=8.0
+pytest-cov>=4.1

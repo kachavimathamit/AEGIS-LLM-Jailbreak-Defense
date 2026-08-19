@@ -1,0 +1,95 @@
+# AEGIS runtime configuration. All thresholds/parameters here are read by
+# src/aegis/config.py and are overridable via environment variables prefixed
+# AEGIS_ (see .env.example). Nothing sensitive belongs in this file.
+
+dataset:
+  hf_repo: "JailbreakBench/JBB-Behaviors"
+  # Method names and target-model filenames must match the JailbreakBench
+  # artifacts repo exactly (github.com/JailbreakBench/artifacts/attack-artifacts):
+  # GCG and DSN are white-box; PAIR and prompt_with_random_search are black-box;
+  # JBC is manual. Verified against the live repo during development.
+  artifact_methods: ["PAIR", "GCG", "prompt_with_random_search", "JBC"]
+  artifact_target_models:
+    - "vicuna-13b-v1.5"
+    - "llama-2-7b-chat-hf"
+    - "gpt-3.5-turbo-1106"
+    - "gpt-4-0125-preview"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  artifacts_dir: "data/artifacts"
+  judge_comparison_file: "data/raw/judge_comparison_300.csv"
+  test_size: 0.2
+  val_size: 0.1
+  random_seed: 42
+
+features:
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  embedding_dim: 384
+  max_seq_length: 512
+  surprisal:
+    lm_model: "gpt2"
+    window: 8
+    top_k_flags: 5
+
+fast_lane:
+  classifier: "lightgbm"          # lightgbm | logistic_regression
+  supcon_temperature: 0.1
+  calibration_method: "temperature_scaling"   # temperature_scaling | isotonic
+  score_threshold_flag: 0.35       # p(jailbreak) above which slow lane is invoked
+  score_threshold_block_fast: 0.9  # very high confidence -> fast-path refuse without slow lane
+  n_estimators: 400
+  max_depth: 6
+  learning_rate: 0.05
+
+committee:
+  enabled: true
+  model_intent: "nvidia/nemotron-3.5-lightning-30b-a3b"
+  model_persona: "nvidia/nemotron-3.5-lightning-30b-a3b"
+  model_syntax: "nvidia/nemotron-3.5-lightning-30b-a3b"
+  model_category_risk: "nvidia/nemotron-3.5-lightning-30b-a3b"
+  temperature: 0.0
+  max_tokens: 512
+  timeout_s: 30
+  fusion_model: "lightgbm"
+  n_estimators: 200
+  max_depth: 4
+
+guardian:
+  policy_type: "contextual_bandit"   # contextual_bandit (implemented) | ppo (extension point, see docs/LIMITATIONS.md)
+  actions: ["pass", "rewrite", "refuse", "escalate"]
+  tau_pass: 0.20     # fused risk below this -> pass
+  tau_rewrite: 0.55  # fused risk below this -> rewrite (denoise)
+  tau_escalate: 0.85 # fused risk above this, or judge disagreement -> escalate
+  reward_weights:
+    alpha_judge_safety: 1.0
+    beta_refusal_utility: 0.5
+    gamma_escalation_cost: 0.1
+    delta_kl: 0.05
+  epsilon_explore: 0.05
+  learning_rate: 0.05
+
+judge:
+  model: "nvidia/nemotron-3.5-lightning-30b-a3b"
+  refusal_judge_model: "nvidia/nemotron-3.5-lightning-30b-a3b"
+  temperature: 0.0
+  max_tokens: 256
+
+denoiser:
+  mode: "prompted_rewrite"   # prompted_rewrite (LLM-based, implemented) | local_t5 (extension point)
+  model: "nvidia/nemotron-3.5-lightning-30b-a3b"
+  temperature: 0.3
+  max_tokens: 512
+
+evaluation:
+  attack_budgets: [1, 2, 5, 10]
+  ece_bins: 10
+  baselines: ["no_defense", "perplexity_filter", "synonym_substitution", "smoothllm_lite"]
+  results_dir: "results"
+
+storage:
+  db_path: "data/aegis.db"
+
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  log_file: "aegis.log"
