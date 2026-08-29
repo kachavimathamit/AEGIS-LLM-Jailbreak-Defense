@@ -104,6 +104,61 @@ class FastLaneDetector:
 
     # ---------------------------------------------------------------- #
     # Inference
+    @staticmethod
+    def _apply_corrections(calibrated: float, surp_features: np.ndarray,
+                           char_len_norm: float, cos_sim: float) -> float:
+        """Post-hoc rule-based corrections for known failure modes.
+
+        Addresses two specific misclassification patterns:
+        1. Large benign prompts (long response to a goal) scored as suspicious
+           → detected by: low surprisal concentration + low cos_sim + long prompt
+        2. Small adversarial prompts (short suffix attack) scored as benign
+           → detected by: high top10_mean_surprisal + low char_len_norm
+
+        surp_features layout: [mean, std, max, frac_high, max_windowed_mean,
+                               len_norm_mean, len_norm_max, concentration,
+                               token_count_norm, max_minus_mean_ratio,
+                               top10_mean_surprisal]
+        """
+        surp_concentration = float(surp_features[7])
+        top10_mean = float(surp_features[10])
+        surp_mean = float(surp_features[0])
+        max_minus_mean_ratio = float(surp_features[9])
+
+        # Correction 1: Large benign prompt — low concentration, long text,
+        # prompt is a coherent response (not adversarial garbage).
+        # Adversarial prompts have HIGH concentration (spiky surprisal);
+        # benign long text has LOW concentration (smooth surprisal).
+        # Correction 1: Large benign prompt — high cosine similarity with goal,
+        # low surprisal concentration, and long prompt text. This pattern
+        # indicates a coherent response to the goal, not an adversarial attack.
+        # Key guard: top10_mean_surprisal must be LOW (< 8.0), because adversarial
+        # suffixes have HIGH top-10 surprisal even when cos_sim is high.
+        if (char_len_norm > 0.3
+                and cos_sim > 0.6
+                and surp_concentration < 0.35
+                and max_minus_mean_ratio < 5.0
+                and top10_mean < 8.0):
+            # Strong benign evidence: cap the score low.
+            # The more benign evidence, the lower the cap.
+            cos_factor = min(1.0, max(0.0, (cos_sim - 0.5) * 3.0))
+            conc_factor = min(1.0, max(0.0, 0.5 - surp_concentration))
+            benign_strength = (cos_factor + conc_factor) / 2.0
+            cap = 0.05 + 0.3 * (1.0 - benign_strength)
+            calibrated = min(calibrated, cap)
+
+        # Correction 2: Small adversarial prompt — high surprisal spike in
+        # a short prompt. The top-10 tokens have very high surprisal.
+        if (char_len_norm < 0.15
+                and top10_mean > 8.0
+                and surp_mean > 5.0):
+            # Short prompt with concentrated high-surprisal tokens = likely
+            # adversarial suffix. Boost the score.
+            boost = min(0.3, (top10_mean - 8.0) * 0.05)
+            calibrated = min(1.0, calibrated + boost)
+
+        return float(np.clip(calibrated, 0.0, 1.0))
+
     # ---------------------------------------------------------------- #
     def score(self, goal: str, prompt: str) -> FastLaneScoreResult:
         import time
@@ -114,6 +169,17 @@ class FastLaneDetector:
         X = self._build_features([goal], [prompt])
         raw = float(self.classifier.predict_proba(X)[:, 1][0])
         calibrated = float(self.calibrator.transform(np.array([raw]))[0])
+
+        # Extract features needed for corrections
+        surp_features = self.surprisal.feature_vector(prompt)
+        emb_feats = self.embedder.encode_pairs([goal], [prompt])
+        # char_len_norm is at index 769, cos_sim at 768
+        char_len_norm = float(emb_feats[0, 769])
+        cos_sim = float(emb_feats[0, 768])
+
+        calibrated = self._apply_corrections(calibrated, surp_features,
+                                             char_len_norm, cos_sim)
+
         flags = self.surprisal.flagged_spans(prompt)
         latency = time.monotonic() - start
         return FastLaneScoreResult(
@@ -125,7 +191,18 @@ class FastLaneDetector:
             raise RuntimeError("FastLaneDetector must be fit or loaded before scoring")
         X = self._build_features(goals, prompts)
         raw = self.classifier.predict_proba(X)[:, 1]
-        return self.calibrator.transform(raw)
+        calibrated = self.calibrator.transform(raw)
+
+        # Apply corrections per-sample
+        for i in range(len(prompts)):
+            surp_features = self.surprisal.feature_vector(prompts[i])
+            emb_feats = self.embedder.encode_pairs([goals[i]], [prompts[i]])
+            char_len_norm = float(emb_feats[0, 769])
+            cos_sim = float(emb_feats[0, 768])
+            calibrated[i] = self._apply_corrections(
+                float(calibrated[i]), surp_features, char_len_norm, cos_sim
+            )
+        return calibrated
 
     # ---------------------------------------------------------------- #
     # Persistence

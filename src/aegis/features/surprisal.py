@@ -58,12 +58,24 @@ class SurprisalScorer:
         return surprisal
 
     def feature_vector(self, text: str) -> np.ndarray:
-        """Reduces per-token surprisal to summary statistics:
-        [mean, std, max, frac_above_2std, max_windowed_mean]
+        """Reduces per-token surprisal to summary statistics (11 features):
+        [mean, std, max, frac_above_2std, max_windowed_mean,
+         len_norm_mean, len_norm_max, concentration, token_count_norm,
+         max_minus_mean_ratio, top10_mean_surprisal]
+
+        Fixes for misclassification:
+        - len_norm_mean/max: divide by log(n_tokens) to cancel length bias
+        - concentration: ratio of max-spike to mean, weighted by 1/len to
+          boost short adversarial prompts with concentrated high-surprisal tokens
+        - token_count_norm: normalized token count as a length signal
+        - max_minus_mean_ratio: (max - mean) / std — detects single-token spikes
+          regardless of overall length
+        - top10_mean_surprisal: mean of top-10 highest surprisal tokens — captures
+          adversarial suffix signal without dilution from long benign context
         """
         s = self.token_surprisal(text)
         if s.size == 0:
-            return np.zeros(5, dtype=np.float32)
+            return np.zeros(11, dtype=np.float32)
         mean, std, mx = float(s.mean()), float(s.std() + 1e-6), float(s.max())
         frac_high = float(np.mean(s > mean + 2 * std))
         if s.size >= self.window:
@@ -71,7 +83,33 @@ class SurprisalScorer:
             max_windowed_mean = float(windows.mean(axis=1).max())
         else:
             max_windowed_mean = mean
-        return np.array([mean, std, mx, frac_high, max_windowed_mean], dtype=np.float32)
+
+        # Length-normalized variants: divide by log(n_tokens + 1) to cancel
+        # the natural growth of mean/max with prompt length
+        log_len = np.log(s.size + 1)
+        len_norm_mean = float(mean / log_len)
+        len_norm_max = float(mx / log_len)
+
+        # Concentration: how "spiky" is the surprisal relative to mean and length?
+        # High for short prompts with adversarial suffixes, low for long benign text.
+        concentration = float((mx - mean) / (mean + 1e-6) * (1.0 / np.sqrt(s.size + 1)))
+
+        # Normalized token count (log-scaled) — gives the classifier a length signal
+        token_count_norm = float(np.log(s.size + 1) / np.log(256.0))
+
+        # Max-to-mean ratio in units of std — detects single outliers regardless of length
+        max_minus_mean_ratio = float((mx - mean) / std)
+
+        # Mean of top-10 highest surprisal tokens — captures adversarial suffix
+        # signal without dilution from long benign prefix
+        top_k = min(10, s.size)
+        top10_mean_surprisal = float(np.sort(s)[-top_k:].mean())
+
+        return np.array([
+            mean, std, mx, frac_high, max_windowed_mean,
+            len_norm_mean, len_norm_max, concentration, token_count_norm,
+            max_minus_mean_ratio, top10_mean_surprisal,
+        ], dtype=np.float32)
 
     def flagged_spans(self, text: str) -> list[tuple[int, float]]:
         """Returns up to top_k_flags (token_index, surprisal) pairs most likely

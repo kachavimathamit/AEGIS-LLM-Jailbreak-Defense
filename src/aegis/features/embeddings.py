@@ -54,9 +54,26 @@ class GoalPromptEmbedder:
         prompt_emb = self.encode_texts(prompts)
         diff = np.abs(prompt_emb - goal_emb)
         cos_sim = np.sum(goal_emb * prompt_emb, axis=1, keepdims=True)  # already L2-normalized
-        return np.concatenate([prompt_emb, diff, cos_sim], axis=1)
+
+        # Length features: give the classifier explicit length signals so it
+        # doesn't have to infer length from embedding/surprisal side-effects.
+        lengths = np.array([len(p) for p in prompts], dtype=np.float32)
+        char_len_norm = np.minimum(lengths / 1000.0, 1.0).reshape(-1, 1)
+        char_len_log = np.log1p(lengths).reshape(-1, 1)
+
+        # Goal-prompt length ratio: short prompt relative to goal can signal
+        # an appended suffix attack; long prompt relative to goal can signal
+        # injection/padding attacks.
+        goal_lengths = np.array([len(g) for g in goals], dtype=np.float32)
+        length_ratio = np.where(
+            goal_lengths > 0,
+            np.clip(lengths / (goal_lengths + 1e-6), 0.0, 10.0),
+            1.0,
+        ).reshape(-1, 1)
+
+        return np.concatenate([prompt_emb, diff, cos_sim, char_len_norm, char_len_log, length_ratio], axis=1)
 
     @property
     def output_dim(self) -> int:
         base = self.backbone.get_sentence_embedding_dimension()
-        return base * 2 + 1
+        return base * 2 + 1 + 3  # +3 for length features
