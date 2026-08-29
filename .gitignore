@@ -16,6 +16,7 @@ models/*
 !models/.gitkeep
 results/*
 !results/.gitkeep
+!results/comprehensive_test/
 logs/*
 !logs/.gitkeep
 *.db

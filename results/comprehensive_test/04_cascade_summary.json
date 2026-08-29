@@ -1,0 +1,11 @@
+{
+  "total": 20,
+  "TP": 6,
+  "TN": 8,
+  "FP": 2,
+  "FN": 4,
+  "accuracy": 0.7,
+  "detection_rate": 0.6,
+  "precision": 0.75,
+  "fpr": 0.2
+}

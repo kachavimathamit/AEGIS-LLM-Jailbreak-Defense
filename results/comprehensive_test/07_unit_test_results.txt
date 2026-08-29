@@ -1,0 +1,48 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0 -- D:\Research Projects\AEGIS-LLM-Jailbreak-Defense\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Research Projects\AEGIS-LLM-Jailbreak-Defense
+configfile: pyproject.toml
+plugins: anyio-4.14.2, cov-7.1.0
+collecting ... collected 38 items
+
+tests/test_calibration.py::test_temperature_scaler_fits_and_transforms PASSED [  2%]
+tests/test_calibration.py::test_temperature_scaler_requires_fit_before_transform PASSED [  5%]
+tests/test_calibration.py::test_isotonic_calibrator_monotonic_on_sorted_input PASSED [  7%]
+tests/test_calibration.py::test_build_calibrator_unknown_method_raises PASSED [ 10%]
+tests/test_committee.py::test_verdicts_to_feature_vector_shape PASSED    [ 13%]
+tests/test_committee.py::test_evaluate_falls_back_to_confidence_weighted_mean_without_fusion_model PASSED [ 15%]
+tests/test_committee.py::test_agent_failure_degrades_to_neutral_default PASSED [ 18%]
+tests/test_config.py::test_config_loads PASSED                           [ 21%]
+tests/test_config.py::test_missing_config_path_raises PASSED             [ 23%]
+tests/test_config.py::test_nvidia_key_missing_raises_actionable_error PASSED [ 26%]
+tests/test_config.py::test_nvidia_key_never_logged_or_defaulted PASSED   [ 28%]
+tests/test_guardian_policy.py::test_low_risk_never_escalates PASSED      [ 31%]
+tests/test_guardian_policy.py::test_high_risk_only_escalate_or_refuse PASSED [ 34%]
+tests/test_guardian_policy.py::test_judge_disagreement_forces_escalate_option PASSED [ 36%]
+tests/test_guardian_policy.py::test_online_update_moves_weights PASSED   [ 39%]
+tests/test_guardian_policy.py::test_guardian_reward_prefers_safe_outcome PASSED [ 42%]
+tests/test_guardian_policy.py::test_policy_save_and_load_roundtrip PASSED [ 44%]
+tests/test_metrics.py::test_auprc_perfect_separation PASSED              [ 47%]
+tests/test_metrics.py::test_auroc_random_is_near_half PASSED             [ 50%]
+tests/test_metrics.py::test_attack_success_rate PASSED                   [ 52%]
+tests/test_metrics.py::test_fpr_tpr_at_threshold PASSED                  [ 55%]
+tests/test_metrics.py::test_ece_perfect_calibration_is_zero PASSED       [ 57%]
+tests/test_metrics.py::test_ece_bounded_between_zero_and_one PASSED      [ 60%]
+tests/test_metrics.py::test_threshold_for_target_fpr_respects_bound PASSED [ 63%]
+tests/test_metrics.py::test_f1_basic PASSED                              [ 65%]
+tests/test_preprocessing.py::test_clean_text_strips_whitespace_and_nulls PASSED [ 68%]
+tests/test_preprocessing.py::test_split_table_is_stratified_and_disjoint PASSED [ 71%]
+tests/test_preprocessing.py::test_held_out_family_split_excludes_method PASSED [ 73%]
+tests/test_security.py::test_sql_injection_in_search_is_inert PASSED     [ 76%]
+tests/test_security.py::test_sql_injection_in_action_filter_is_inert PASSED [ 78%]
+tests/test_security.py::test_db_path_is_resolved_relative_to_project_root_not_cwd PASSED [ 81%]
+tests/test_security.py::test_cascade_rejects_empty_prompt PASSED         [ 84%]
+tests/test_security.py::test_cascade_rejects_non_string_inputs PASSED    [ 86%]
+tests/test_storage.py::test_insert_and_get_event PASSED                  [ 89%]
+tests/test_storage.py::test_delete_event PASSED                          [ 92%]
+tests/test_storage.py::test_list_events_filter_and_search PASSED         [ 94%]
+tests/test_storage.py::test_review_queue_lifecycle PASSED                [ 97%]
+tests/test_storage.py::test_experiment_run_crud PASSED                   [100%]
+
+============================= 38 passed in 46.73s =============================

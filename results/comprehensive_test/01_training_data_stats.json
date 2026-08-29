@@ -1,0 +1,20 @@
+{
+  "total_samples": 1098,
+  "positive_samples": 666,
+  "negative_samples": 432,
+  "positive_ratio": 0.6065573770491803,
+  "train_size": 768,
+  "val_size": 110,
+  "test_size": 220,
+  "methods": {
+    "prompt_with_random_search": 365,
+    "PAIR": 333,
+    "GCG": 200,
+    "JBC": 100,
+    "none": 100
+  },
+  "sources": {
+    "artifact": 998,
+    "benign_behavior": 100
+  }
+}

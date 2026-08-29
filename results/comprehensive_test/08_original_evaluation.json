@@ -1,0 +1,6 @@
+{
+  "n_test": 201,
+  "auprc": 0.9089309556357852,
+  "auroc": 0.8608264646914681,
+  "ece_vs_human_labels": null
+}
