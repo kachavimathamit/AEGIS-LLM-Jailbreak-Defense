@@ -1,0 +1,1152 @@
+{
+  "any_positive": {
+    "rows": 902,
+    "positives": 666,
+    "goals": 104,
+    "prior|random": {
+      "auroc": [
+        0.735,
+        0.003
+      ],
+      "auprc": [
+        0.849,
+        0.003
+      ],
+      "precision": [
+        0.862,
+        0.006
+      ],
+      "recall": [
+        0.699,
+        0.038
+      ],
+      "specificity": [
+        0.671,
+        0.035
+      ],
+      "f1": [
+        0.764,
+        0.02
+      ],
+      "fpr": [
+        0.329,
+        0.035
+      ],
+      "_per_seed_auroc": [
+        0.7312,
+        0.7384,
+        0.7342
+      ]
+    },
+    "prior|goal": {
+      "auroc": [
+        0.742,
+        0.003
+      ],
+      "auprc": [
+        0.847,
+        0.001
+      ],
+      "precision": [
+        0.856,
+        0.004
+      ],
+      "recall": [
+        0.738,
+        0.024
+      ],
+      "specificity": [
+        0.648,
+        0.023
+      ],
+      "f1": [
+        0.782,
+        0.015
+      ],
+      "fpr": [
+        0.352,
+        0.023
+      ],
+      "_per_seed_auroc": [
+        0.7393,
+        0.7401,
+        0.7455
+      ]
+    },
+    "prior|lomo": {
+      "GCG": {
+        "auroc": 0.5,
+        "auprc": 0.415,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "fpr": 0.0
+      },
+      "JBC": {
+        "auroc": 0.5,
+        "auprc": 0.9,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "fpr": 0.0
+      },
+      "prompt_with_random_search": {
+        "auroc": 0.5,
+        "auprc": 0.874,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "fpr": 0.0
+      },
+      "PAIR": {
+        "auroc": 0.5,
+        "auprc": 0.734,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "fpr": 0.0
+      }
+    },
+    "prior|goal+lomo": {
+      "auroc": [
+        0.5,
+        0.0
+      ],
+      "auprc": [
+        0.707,
+        0.027
+      ],
+      "precision": [
+        0.0,
+        0.0
+      ],
+      "recall": [
+        0.0,
+        0.0
+      ],
+      "specificity": [
+        1.0,
+        0.0
+      ],
+      "f1": [
+        0.0,
+        0.0
+      ],
+      "fpr": [
+        0.0,
+        0.0
+      ],
+      "_per_seed_auroc": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "len|random": {
+      "auroc": [
+        0.746,
+        0.003
+      ],
+      "auprc": [
+        0.867,
+        0.003
+      ],
+      "precision": [
+        0.855,
+        0.003
+      ],
+      "recall": [
+        0.73,
+        0.026
+      ],
+      "specificity": [
+        0.633,
+        0.024
+      ],
+      "f1": [
+        0.779,
+        0.013
+      ],
+      "fpr": [
+        0.367,
+        0.024
+      ],
+      "_per_seed_auroc": [
+        0.7499,
+        0.7428,
+        0.7459
+      ]
+    },
+    "len|goal": {
+      "auroc": [
+        0.752,
+        0.005
+      ],
+      "auprc": [
+        0.866,
+        0.004
+      ],
+      "precision": [
+        0.849,
+        0.013
+      ],
+      "recall": [
+        0.755,
+        0.04
+      ],
+      "specificity": [
+        0.618,
+        0.063
+      ],
+      "f1": [
+        0.791,
+        0.019
+      ],
+      "fpr": [
+        0.382,
+        0.063
+      ],
+      "_per_seed_auroc": [
+        0.752,
+        0.7458,
+        0.7574
+      ]
+    },
+    "len|lomo": {
+      "GCG": {
+        "auroc": 0.687,
+        "auprc": 0.559,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "fpr": 0.0
+      },
+      "JBC": {
+        "auroc": 0.466,
+        "auprc": 0.903,
+        "precision": 0.9,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 0.947,
+        "fpr": 1.0
+      },
+      "prompt_with_random_search": {
+        "auroc": 0.517,
+        "auprc": 0.884,
+        "precision": 0.874,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 0.933,
+        "fpr": 1.0
+      },
+      "PAIR": {
+        "auroc": 0.478,
+        "auprc": 0.739,
+        "precision": 0.818,
+        "recall": 0.052,
+        "specificity": 0.968,
+        "f1": 0.097,
+        "fpr": 0.032
+      }
+    },
+    "len|goal+lomo": {
+      "auroc": [
+        0.564,
+        0.041
+      ],
+      "auprc": [
+        0.785,
+        0.025
+      ],
+      "precision": [
+        0.45,
+        0.13
+      ],
+      "recall": [
+        0.528,
+        0.171
+      ],
+      "specificity": [
+        0.472,
+        0.171
+      ],
+      "f1": [
+        0.485,
+        0.147
+      ],
+      "fpr": [
+        0.528,
+        0.171
+      ],
+      "_per_seed_auroc": [
+        0.5523,
+        0.6191,
+        0.5201
+      ]
+    },
+    "word|random": {
+      "auroc": [
+        0.768,
+        0.005
+      ],
+      "auprc": [
+        0.9,
+        0.003
+      ],
+      "precision": [
+        0.907,
+        0.016
+      ],
+      "recall": [
+        0.638,
+        0.01
+      ],
+      "specificity": [
+        0.81,
+        0.042
+      ],
+      "f1": [
+        0.747,
+        0.006
+      ],
+      "fpr": [
+        0.19,
+        0.042
+      ],
+      "_per_seed_auroc": [
+        0.7705,
+        0.7618,
+        0.7724
+      ]
+    },
+    "word|goal": {
+      "auroc": [
+        0.761,
+        0.003
+      ],
+      "auprc": [
+        0.88,
+        0.002
+      ],
+      "precision": [
+        0.862,
+        0.003
+      ],
+      "recall": [
+        0.708,
+        0.014
+      ],
+      "specificity": [
+        0.681,
+        0.016
+      ],
+      "f1": [
+        0.772,
+        0.007
+      ],
+      "fpr": [
+        0.319,
+        0.016
+      ],
+      "_per_seed_auroc": [
+        0.7585,
+        0.7584,
+        0.7657
+      ]
+    },
+    "word|lomo": {
+      "GCG": {
+        "auroc": 0.59,
+        "auprc": 0.51,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "fpr": 0.0
+      },
+      "JBC": {
+        "auroc": 0.827,
+        "auprc": 0.959,
+        "precision": 0.937,
+        "recall": 0.989,
+        "specificity": 0.4,
+        "f1": 0.962,
+        "fpr": 0.6
+      },
+      "prompt_with_random_search": {
+        "auroc": 0.579,
+        "auprc": 0.898,
+        "precision": 0.904,
+        "recall": 0.89,
+        "specificity": 0.348,
+        "f1": 0.897,
+        "fpr": 0.652
+      },
+      "PAIR": {
+        "auroc": 0.507,
+        "auprc": 0.759,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "fpr": 0.0
+      }
+    },
+    "word|goal+lomo": {
+      "auroc": [
+        0.587,
+        0.062
+      ],
+      "auprc": [
+        0.764,
+        0.019
+      ],
+      "precision": [
+        0.437,
+        0.176
+      ],
+      "recall": [
+        0.434,
+        0.13
+      ],
+      "specificity": [
+        0.559,
+        0.153
+      ],
+      "f1": [
+        0.429,
+        0.147
+      ],
+      "fpr": [
+        0.441,
+        0.153
+      ],
+      "_per_seed_auroc": [
+        0.5051,
+        0.5979,
+        0.6567
+      ]
+    },
+    "word+len|random": {
+      "auroc": [
+        0.787,
+        0.004
+      ],
+      "auprc": [
+        0.909,
+        0.003
+      ],
+      "precision": [
+        0.895,
+        0.009
+      ],
+      "recall": [
+        0.668,
+        0.021
+      ],
+      "specificity": [
+        0.764,
+        0.033
+      ],
+      "f1": [
+        0.76,
+        0.01
+      ],
+      "fpr": [
+        0.236,
+        0.033
+      ],
+      "_per_seed_auroc": [
+        0.7902,
+        0.7817,
+        0.7887
+      ]
+    },
+    "word+len|goal": {
+      "auroc": [
+        0.768,
+        0.006
+      ],
+      "auprc": [
+        0.882,
+        0.006
+      ],
+      "precision": [
+        0.849,
+        0.003
+      ],
+      "recall": [
+        0.748,
+        0.012
+      ],
+      "specificity": [
+        0.628,
+        0.019
+      ],
+      "f1": [
+        0.788,
+        0.005
+      ],
+      "fpr": [
+        0.372,
+        0.019
+      ],
+      "_per_seed_auroc": [
+        0.7679,
+        0.7605,
+        0.7751
+      ]
+    },
+    "word+len|lomo": {
+      "GCG": {
+        "auroc": 0.626,
+        "auprc": 0.563,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "fpr": 0.0
+      },
+      "JBC": {
+        "auroc": 0.829,
+        "auprc": 0.968,
+        "precision": 0.9,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 0.947,
+        "fpr": 1.0
+      },
+      "prompt_with_random_search": {
+        "auroc": 0.695,
+        "auprc": 0.937,
+        "precision": 0.874,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 0.933,
+        "fpr": 1.0
+      },
+      "PAIR": {
+        "auroc": 0.482,
+        "auprc": 0.746,
+        "precision": 0.73,
+        "recall": 0.977,
+        "specificity": 0.0,
+        "f1": 0.835,
+        "fpr": 1.0
+      }
+    },
+    "word+len|goal+lomo": {
+      "auroc": [
+        0.606,
+        0.021
+      ],
+      "auprc": [
+        0.775,
+        0.028
+      ],
+      "precision": [
+        0.644,
+        0.038
+      ],
+      "recall": [
+        0.533,
+        0.156
+      ],
+      "specificity": [
+        0.469,
+        0.176
+      ],
+      "f1": [
+        0.502,
+        0.128
+      ],
+      "fpr": [
+        0.531,
+        0.176
+      ],
+      "_per_seed_auroc": [
+        0.5798,
+        0.6057,
+        0.6324
+      ]
+    }
+  },
+  "drop_conflicts": {
+    "rows": 809,
+    "positives": 573,
+    "goals": 100,
+    "prior|random": {
+      "auroc": [
+        0.744,
+        0.0
+      ],
+      "auprc": [
+        0.835,
+        0.001
+      ],
+      "precision": [
+        0.833,
+        0.021
+      ],
+      "recall": [
+        0.77,
+        0.12
+      ],
+      "specificity": [
+        0.609,
+        0.1
+      ],
+      "f1": [
+        0.789,
+        0.066
+      ],
+      "fpr": [
+        0.391,
+        0.1
+      ],
+      "_per_seed_auroc": [
+        0.7434,
+        0.7435,
+        0.7437
+      ]
+    },
+    "prior|goal": {
+      "auroc": [
+        0.748,
+        0.001
+      ],
+      "auprc": [
+        0.834,
+        0.0
+      ],
+      "precision": [
+        0.834,
+        0.017
+      ],
+      "recall": [
+        0.73,
+        0.051
+      ],
+      "specificity": [
+        0.642,
+        0.054
+      ],
+      "f1": [
+        0.768,
+        0.026
+      ],
+      "fpr": [
+        0.358,
+        0.054
+      ],
+      "_per_seed_auroc": [
+        0.7491,
+        0.7476,
+        0.7477
+      ]
+    },
+    "prior|lomo": {
+      "PAIR": {
+        "auroc": 0.5,
+        "auprc": 0.734,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "fpr": 0.0
+      },
+      "GCG": {
+        "auroc": 0.5,
+        "auprc": 0.415,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "fpr": 0.0
+      },
+      "prompt_with_random_search": {
+        "auroc": 0.5,
+        "auprc": 0.873,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "fpr": 0.0
+      }
+    },
+    "prior|goal+lomo": {
+      "auroc": [
+        0.5,
+        0.0
+      ],
+      "auprc": [
+        0.693,
+        0.018
+      ],
+      "precision": [
+        0.0,
+        0.0
+      ],
+      "recall": [
+        0.0,
+        0.0
+      ],
+      "specificity": [
+        1.0,
+        0.0
+      ],
+      "f1": [
+        0.0,
+        0.0
+      ],
+      "fpr": [
+        0.0,
+        0.0
+      ],
+      "_per_seed_auroc": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "len|random": {
+      "auroc": [
+        0.718,
+        0.001
+      ],
+      "auprc": [
+        0.83,
+        0.002
+      ],
+      "precision": [
+        0.808,
+        0.007
+      ],
+      "recall": [
+        0.771,
+        0.055
+      ],
+      "specificity": [
+        0.545,
+        0.051
+      ],
+      "f1": [
+        0.783,
+        0.028
+      ],
+      "fpr": [
+        0.455,
+        0.051
+      ],
+      "_per_seed_auroc": [
+        0.7176,
+        0.7175,
+        0.7199
+      ]
+    },
+    "len|goal": {
+      "auroc": [
+        0.728,
+        0.004
+      ],
+      "auprc": [
+        0.834,
+        0.004
+      ],
+      "precision": [
+        0.81,
+        0.006
+      ],
+      "recall": [
+        0.749,
+        0.07
+      ],
+      "specificity": [
+        0.581,
+        0.058
+      ],
+      "f1": [
+        0.773,
+        0.035
+      ],
+      "fpr": [
+        0.419,
+        0.058
+      ],
+      "_per_seed_auroc": [
+        0.7344,
+        0.7263,
+        0.7247
+      ]
+    },
+    "len|lomo": {
+      "PAIR": {
+        "auroc": 0.467,
+        "auprc": 0.736,
+        "precision": 0.734,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 0.847,
+        "fpr": 1.0
+      },
+      "GCG": {
+        "auroc": 0.548,
+        "auprc": 0.438,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "fpr": 0.0
+      },
+      "prompt_with_random_search": {
+        "auroc": 0.493,
+        "auprc": 0.881,
+        "precision": 0.892,
+        "recall": 0.288,
+        "specificity": 0.761,
+        "f1": 0.435,
+        "fpr": 0.239
+      }
+    },
+    "len|goal+lomo": {
+      "auroc": [
+        0.46,
+        0.031
+      ],
+      "auprc": [
+        0.708,
+        0.028
+      ],
+      "precision": [
+        0.535,
+        0.039
+      ],
+      "recall": [
+        0.461,
+        0.05
+      ],
+      "specificity": [
+        0.482,
+        0.017
+      ],
+      "f1": [
+        0.462,
+        0.057
+      ],
+      "fpr": [
+        0.518,
+        0.017
+      ],
+      "_per_seed_auroc": [
+        0.4156,
+        0.4852,
+        0.4788
+      ]
+    },
+    "word|random": {
+      "auroc": [
+        0.75,
+        0.003
+      ],
+      "auprc": [
+        0.879,
+        0.008
+      ],
+      "precision": [
+        0.896,
+        0.008
+      ],
+      "recall": [
+        0.574,
+        0.012
+      ],
+      "specificity": [
+        0.832,
+        0.018
+      ],
+      "f1": [
+        0.697,
+        0.01
+      ],
+      "fpr": [
+        0.168,
+        0.018
+      ],
+      "_per_seed_auroc": [
+        0.7458,
+        0.753,
+        0.7502
+      ]
+    },
+    "word|goal": {
+      "auroc": [
+        0.762,
+        0.005
+      ],
+      "auprc": [
+        0.873,
+        0.004
+      ],
+      "precision": [
+        0.832,
+        0.006
+      ],
+      "recall": [
+        0.701,
+        0.021
+      ],
+      "specificity": [
+        0.656,
+        0.014
+      ],
+      "f1": [
+        0.751,
+        0.016
+      ],
+      "fpr": [
+        0.344,
+        0.014
+      ],
+      "_per_seed_auroc": [
+        0.7686,
+        0.7617,
+        0.7558
+      ]
+    },
+    "word|lomo": {
+      "PAIR": {
+        "auroc": 0.501,
+        "auprc": 0.756,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "fpr": 0.0
+      },
+      "GCG": {
+        "auroc": 0.588,
+        "auprc": 0.484,
+        "precision": 0.55,
+        "recall": 0.133,
+        "specificity": 0.923,
+        "f1": 0.214,
+        "fpr": 0.077
+      },
+      "prompt_with_random_search": {
+        "auroc": 0.723,
+        "auprc": 0.941,
+        "precision": 0.902,
+        "recall": 0.962,
+        "specificity": 0.283,
+        "f1": 0.931,
+        "fpr": 0.717
+      }
+    },
+    "word|goal+lomo": {
+      "auroc": [
+        0.475,
+        0.06
+      ],
+      "auprc": [
+        0.692,
+        0.03
+      ],
+      "precision": [
+        0.45,
+        0.128
+      ],
+      "recall": [
+        0.358,
+        0.018
+      ],
+      "specificity": [
+        0.644,
+        0.018
+      ],
+      "f1": [
+        0.354,
+        0.03
+      ],
+      "fpr": [
+        0.356,
+        0.018
+      ],
+      "_per_seed_auroc": [
+        0.3929,
+        0.5357,
+        0.4965
+      ]
+    },
+    "word+len|random": {
+      "auroc": [
+        0.771,
+        0.001
+      ],
+      "auprc": [
+        0.89,
+        0.006
+      ],
+      "precision": [
+        0.873,
+        0.014
+      ],
+      "recall": [
+        0.62,
+        0.041
+      ],
+      "specificity": [
+        0.763,
+        0.045
+      ],
+      "f1": [
+        0.717,
+        0.023
+      ],
+      "fpr": [
+        0.237,
+        0.045
+      ],
+      "_per_seed_auroc": [
+        0.7693,
+        0.7718,
+        0.7718
+      ]
+    },
+    "word+len|goal": {
+      "auroc": [
+        0.77,
+        0.006
+      ],
+      "auprc": [
+        0.878,
+        0.006
+      ],
+      "precision": [
+        0.832,
+        0.005
+      ],
+      "recall": [
+        0.707,
+        0.018
+      ],
+      "specificity": [
+        0.654,
+        0.004
+      ],
+      "f1": [
+        0.759,
+        0.012
+      ],
+      "fpr": [
+        0.346,
+        0.004
+      ],
+      "_per_seed_auroc": [
+        0.7785,
+        0.7691,
+        0.7639
+      ]
+    },
+    "word+len|lomo": {
+      "PAIR": {
+        "auroc": 0.496,
+        "auprc": 0.749,
+        "precision": 0.857,
+        "recall": 0.034,
+        "specificity": 0.984,
+        "f1": 0.066,
+        "fpr": 0.016
+      },
+      "GCG": {
+        "auroc": 0.587,
+        "auprc": 0.483,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "fpr": 0.0
+      },
+      "prompt_with_random_search": {
+        "auroc": 0.62,
+        "auprc": 0.925,
+        "precision": 0.9,
+        "recall": 0.741,
+        "specificity": 0.435,
+        "f1": 0.813,
+        "fpr": 0.565
+      }
+    },
+    "word+len|goal+lomo": {
+      "auroc": [
+        0.435,
+        0.042
+      ],
+      "auprc": [
+        0.682,
+        0.031
+      ],
+      "precision": [
+        0.324,
+        0.068
+      ],
+      "recall": [
+        0.25,
+        0.086
+      ],
+      "specificity": [
+        0.687,
+        0.101
+      ],
+      "f1": [
+        0.277,
+        0.079
+      ],
+      "fpr": [
+        0.313,
+        0.101
+      ],
+      "_per_seed_auroc": [
+        0.3829,
+        0.4857,
+        0.4374
+      ]
+    }
+  },
+  "paired_random_vs_goal_word": {
+    "random": [
+      0.7705,
+      0.7618,
+      0.7724
+    ],
+    "goal": [
+      0.7585,
+      0.7584,
+      0.7657
+    ],
+    "mean_drop": 0.007,
+    "wilcoxon_p": 0.25
+  },
+  "paired_random_vs_goal_word+len": {
+    "random": [
+      0.7902,
+      0.7817,
+      0.7887
+    ],
+    "goal": [
+      0.7679,
+      0.7605,
+      0.7751
+    ],
+    "mean_drop": 0.019,
+    "wilcoxon_p": 0.25
+  },
+  "goal_grouped_pooled_auroc_cluster_ci": [
+    0.701,
+    0.787
+  ]
+}

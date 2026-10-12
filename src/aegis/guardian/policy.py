@@ -2,9 +2,11 @@
 that reached the guardian (i.e. was flagged by the fast lane and scored by
 the committee).
 
-Implemented policy: a thresholded contextual bandit with online updates
-(LinUCB-style linear value estimate per action, refined toward the reward
-defined below via stochastic gradient updates + epsilon-greedy exploration).
+Implemented policy: a thresholded contextual bandit with online updates.
+Each action has a linear value estimate w_a . u, fitted toward the observed
+reward by stochastic gradient updates, with epsilon-greedy exploration. It is
+NOT LinUCB: there is no confidence-bound bonus or covariance matrix, so
+LinUCB regret guarantees do not apply.
 This is a genuinely adaptive, genuinely trained policy - it is not static
 rule-matching, but it is a lighter-weight RL formulation than full PPO.
 

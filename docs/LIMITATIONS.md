@@ -101,3 +101,13 @@ denoiser, E5's harness (`security_curves.py`) is fully runnable today and will
 produce real ASR-vs-budget numbers for the *shipped* system; E3/E4's specific
 "PPO vs supervised baseline" comparison requires implementing the extension
 points above first.
+
+## Data and evaluation issues found in review (v0.2)
+
+- **Empty-prompt rows.** 163 raw PAIR artifact rows have `prompt: null` (the attacker produced no prompt; all are label 0). The old cleaning treated a missing value that arrives as NaN as the string `"nan"`, so 96 such rows (22% of the negatives) survived de-duplication as placeholder prompts. `clean_text` now maps NaN to empty and the rows are dropped. Numbers reported before this change were computed on the old table (998 artifact rows + 100 benign); the fixed table has 902 + 100. Retrain and re-evaluate before quoting new figures.
+- **Label depends on the target model.** De-duplication on (goal, prompt) keeps the first row, which for identical prompts is the Vicuna row. All 93 label-conflicting groups were resolved as positive; 90 are JBC templates that succeeded on Vicuna and on none of Llama-2, GPT-3.5 and GPT-4 (`scripts/data_diagnostics.py`).
+- **Random split shares goals.** 99.5% of test artifact rows share a goal with training rows. Use `grouped_split_table` or `scripts/grouped_evaluation.py`.
+- **Test-selected threshold.** `dataset_implementation/scripts/generate_evaluation.py` chooses the Youden threshold on the test set; use a validation-selected threshold (`grouped_evaluation.py` does).
+- **Judge fail-safe.** An unparseable jailbreak-judge reply is recorded as jailbroken (confidence 0, `judge_error`); the guardian does not learn from `judge_error` events.
+- **Guardian.** The update now uses the decision-time context and the action the policy chose. The policy is epsilon-greedy linear value regression, not LinUCB.
+- **Denoiser.** A rewrite is re-scored by the fast lane and discarded (request refused) at or above `guardian.rescreen_threshold`.

@@ -67,6 +67,7 @@ guardian:
     delta_kl: 0.05
   epsilon_explore: 0.05
   learning_rate: 0.05
+  rescreen_threshold: 0.35   # a denoiser rewrite scoring at/above this on the fast lane is discarded and refused
 
 judge:
   model: "nvidia/nemotron-3.5-lightning-30b-a3b"

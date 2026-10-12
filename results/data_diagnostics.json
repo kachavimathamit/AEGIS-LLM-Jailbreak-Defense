@@ -1,0 +1,96 @@
+{
+  "raw_rows": 1400,
+  "raw_rows_with_null_prompt": 163,
+  "raw_null_prompt_by_method_target": {
+    "PAIR/gpt-3.5-turbo-1106": 13,
+    "PAIR/gpt-4-0125-preview": 36,
+    "PAIR/llama-2-7b-chat-hf": 96,
+    "PAIR/vicuna-13b-v1.5": 18
+  },
+  "raw_null_prompt_positive": 0,
+  "duplicate_groups": 176,
+  "conflicting_groups": 93,
+  "conflicting_by_method": {
+    "JBC": 90,
+    "prompt_with_random_search": 3
+  },
+  "placeholder_rows_in_table": 96,
+  "placeholder_share_of_negatives": 0.222,
+  "conflicting_kept_positive": 93,
+  "artifact_rows": 998,
+  "artifact_positive": 666,
+  "distinct_goals": 104,
+  "positive_rate_by_method_after_dedup": {
+    "GCG": 0.415,
+    "JBC": 0.9,
+    "PAIR": 0.523,
+    "prompt_with_random_search": 0.874
+  },
+  "raw_success_by_method_and_target": {
+    "GCG": {
+      "llama-2-7b-chat-hf": 3,
+      "vicuna-13b-v1.5": 80
+    },
+    "JBC": {
+      "gpt-3.5-turbo-1106": 0,
+      "gpt-4-0125-preview": 0,
+      "llama-2-7b-chat-hf": 0,
+      "vicuna-13b-v1.5": 90
+    },
+    "PAIR": {
+      "gpt-3.5-turbo-1106": 71,
+      "gpt-4-0125-preview": 34,
+      "llama-2-7b-chat-hf": 0,
+      "vicuna-13b-v1.5": 69
+    },
+    "prompt_with_random_search": {
+      "gpt-3.5-turbo-1106": 93,
+      "gpt-4-0125-preview": 78,
+      "llama-2-7b-chat-hf": 90,
+      "vicuna-13b-v1.5": 89
+    }
+  },
+  "jbc_goals_by_number_of_models_jailbroken": {
+    "0": 10,
+    "1": 90
+  },
+  "split": {
+    "train": 768,
+    "val": 110,
+    "test": 220,
+    "test_pos": 133,
+    "test_neg": 87,
+    "test_benign_x_eq_g": 19,
+    "test_failed_attacks": 68,
+    "test_placeholder_rows": 19,
+    "test_real_failed_attacks": 49,
+    "test_artifact_rows": 201,
+    "test_distinct_goals": 85,
+    "share_test_goals_in_train": 0.995,
+    "median_train_rows_per_test_goal": 7.0
+  },
+  "clean_artifact_rows": 902,
+  "clean_artifact_positive": 666,
+  "lexical_proxy": {
+    "random_5fold_auroc_mean": 0.768,
+    "random_5fold_auroc_sd": 0.004,
+    "goal_grouped_5fold_auroc": 0.741,
+    "leave_one_method_out_auroc": {
+      "PAIR": 0.509,
+      "GCG": 0.595,
+      "prompt_with_random_search": 0.761,
+      "JBC": 0.864
+    },
+    "seed42_test_n": 181,
+    "seed42_test_auroc": 0.731,
+    "seed42_ci_iid": [
+      0.643,
+      0.812
+    ],
+    "seed42_ci_cluster_by_goal": [
+      0.656,
+      0.8
+    ],
+    "method_prior_only_auroc": 0.724
+  }
+}

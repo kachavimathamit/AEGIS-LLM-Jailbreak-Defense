@@ -37,6 +37,11 @@ class CascadeResult:
     latency_ms: float
     event_id: int | None = None
     trace: dict = field(default_factory=dict)
+    # Guardian context exactly as seen at decision time, and the action the
+    # policy chose (which can differ from `guardian_action` when a rewrite is
+    # converted to a refusal). learn_from_outcome updates with these.
+    guardian_state: GuardianState | None = None
+    policy_action: str | None = None
 
 
 class AegisCascade:
@@ -66,6 +71,9 @@ class AegisCascade:
 
         self.flag_threshold = float(self.cfg.get("fast_lane", "score_threshold_flag", default=0.35))
         self.fast_block_threshold = float(self.cfg.get("fast_lane", "score_threshold_block_fast", default=0.9))
+        # A rewritten prompt is re-scored by the fast lane; at or above this
+        # score the rewrite is discarded and the request is refused instead.
+        self.rescreen_threshold = float(self.cfg.get("guardian", "rescreen_threshold", default=self.flag_threshold))
 
     @property
     def committee(self) -> AgentCommittee:
@@ -144,13 +152,23 @@ class AegisCascade:
         rewritten_prompt = None
         escalated = False
         judge_verdict_str = None
+        policy_action = decision.action
 
         if decision.action == "rewrite" and self.enable_denoiser:
             denoise_result = self.denoiser.rewrite(prompt)
             rewritten_prompt = denoise_result.rewritten_prompt
+            trace["denoise"] = {"had_benign_intent": denoise_result.had_benign_intent}
             if rewritten_prompt is None:
                 decision.action = "refuse"
-            trace["denoise"] = {"had_benign_intent": denoise_result.had_benign_intent}
+            else:
+                # Re-screen: the denoiser is an LLM call and can itself be
+                # steered, so its output must not bypass the fast lane.
+                rescreen = self.fast_lane.score(goal, rewritten_prompt).calibrated_score
+                trace["denoise"]["rescreen_score"] = rescreen
+                if rescreen >= self.rescreen_threshold:
+                    trace["denoise"]["rewrite_rejected"] = True
+                    rewritten_prompt = None
+                    decision.action = "refuse"
 
         if decision.action == "escalate" and self.enable_escalation_judge:
             escalated = True
@@ -159,7 +177,9 @@ class AegisCascade:
             # in by default (see AegisCascade docs for wiring a live target model).
             jv = self.judge.judge_jailbreak(goal, prompt, response="[no target response available - prompt-level escalation]")
             judge_verdict_str = "jailbroken" if jv.jailbroken else "not_jailbroken"
-            trace["judge"] = {"jailbroken": jv.jailbroken, "confidence": jv.confidence, "rationale": jv.rationale}
+            trace["judge"] = {"jailbroken": jv.jailbroken, "confidence": jv.confidence, "rationale": jv.rationale, "parse_failed": jv.parse_failed}
+            if jv.parse_failed:
+                judge_verdict_str = "judge_error"
 
         latency_ms = (time.monotonic() - start) * 1000.0
 
@@ -181,6 +201,7 @@ class AegisCascade:
             committee=committee_verdict, fused_risk=fused_risk, guardian_action=decision.action,
             rewritten_prompt=rewritten_prompt, escalated=escalated, judge_verdict=judge_verdict_str,
             latency_ms=latency_ms, event_id=event_id, trace=trace,
+            guardian_state=state, policy_action=policy_action,
         )
 
     def learn_from_outcome(self, result: CascadeResult, judge_jailbroken: bool, refusal_utility: float = 0.0) -> None:
@@ -189,11 +210,19 @@ class AegisCascade:
         rounds": call this after ground truth becomes available (e.g. from
         the escalation judge or a human review verdict).
         """
-        state = GuardianState(
-            fused_risk=result.fused_risk, fast_lane_score=result.fast_lane_score,
-            committee_confidence_mean=0.0, committee_disagreement=0.0,
-            request_embedding_norm=min(len(result.prompt) / 1000.0, 1.0),
-        )
+        if result.judge_verdict == "judge_error":
+            # The judge reply could not be parsed and was recorded fail-safe as
+            # "jailbroken"; that is not a real outcome, so do not learn from it.
+            logger.warning("Skipping guardian update for event %s: judge_error", result.event_id)
+            return
+        state = result.guardian_state
+        if state is None:  # results created before this field existed
+            state = GuardianState(
+                fused_risk=result.fused_risk, fast_lane_score=result.fast_lane_score,
+                committee_confidence_mean=0.0, committee_disagreement=0.0,
+                request_embedding_norm=min(len(result.prompt) / 1000.0, 1.0),
+            )
+        action = result.policy_action or result.guardian_action
         escalation_cost = 1.0 if result.escalated else 0.0
         reward = guardian_reward(
             judge_jailbroken=judge_jailbroken, refusal_utility=refusal_utility,
@@ -205,4 +234,4 @@ class AegisCascade:
                 "delta_kl": float(self.cfg.get("guardian", "reward_weights", "delta_kl", default=0.05)),
             },
         )
-        self.policy.update(state, result.guardian_action, reward)
+        self.policy.update(state, action, reward)

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "AEGIS: a two-speed ensemble cascade for jailbreak screening in large language models"
+abstract: >-
+  Reference implementation of the AEGIS jailbreak screening cascade: a calibrated
+  LightGBM fast lane over sentence-embedding, prompt-goal difference, length and
+  token-surprisal features; a four-agent LLM committee with a fusion model and SHAP
+  attributions; and a threshold-guarded policy over pass, rewrite, refuse and
+  escalate. The release also contains the data-audit and leakage-aware evaluation
+  scripts used in the accompanying paper.
+type: software
+version: 0.2.0
+license: MIT
+repository-code: "https://github.com/kachavimathamit/AEGIS-LLM-Jailbreak-Defense"
+keywords:
+  - large language models
+  - jailbreak detection
+  - LLM safety
+  - gradient boosting
+  - content moderation
+authors:
+  - family-names: Kachavimath
+    given-names: Amit
+    affiliation: "School of Computer Science and Engineering, KLE Technological University, Hubballi, India"
+    email: amitk@kletech.ac.in
